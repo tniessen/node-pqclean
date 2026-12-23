@@ -11,7 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macOS-latest, windows-latest]
-        node-version: [20.x, 22.x, 23.x, 24.x, 25.x]
+        node-version: [22.x, 24.x, 26.x]
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -21,6 +21,10 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: ${{matrix.node-version}}
+      # npm 10 bundles node-gyp 11, which does not support Visual Studio 2026.
+      - name: Update npm
+        if: runner.os == 'Windows' && matrix.node-version == '22.x'
+        run: npm install -g npm@11
       - name: Build
         run: npm install --pqclean-backend=native
       - name: Test
@@ -28,7 +32,7 @@ jobs:
   build-wasm:
     runs-on: ubuntu-latest
     env:
-      NODE_VERSION: 22.x
+      NODE_VERSION: 26.x
       EMSDK_VERSION: 4.0.21
     steps:
       - name: Checkout
@@ -61,7 +65,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macOS-latest, windows-latest]
-        node-version: [20.x, 22.x, 23.x, 24.x, 25.x]
+        node-version: [22.x, 24.x, 26.x]
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -82,7 +86,7 @@ jobs:
     needs: build-wasm
     runs-on: ubuntu-latest
     env:
-      NODE_VERSION: 22.x
+      NODE_VERSION: 26.x
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -113,7 +117,7 @@ jobs:
         mode: [deno, chrome]
         os: [ubuntu-latest, macOS-latest, windows-latest]
     env:
-      NODE_VERSION: 22.x
+      NODE_VERSION: 26.x
       DENO_VERSION: 2.6.x
     steps:
       - name: Checkout
