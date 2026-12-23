@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NODE_VERSION: 26.x
-      EMSDK_VERSION: 4.0.21
+      EMSDK_VERSION: 7.0.5
     steps:
       - name: Checkout
         uses: actions/checkout@v7
