@@ -77,6 +77,7 @@ parentPort.addEventListener('message', (event) => {
     parentPort.postMessage({ result, outputs: outputValues },
                            outputValues.filter((v) => v instanceof ArrayBuffer));
   } finally {
+    new Uint8Array(instance.exports.memory.buffer).fill(0, ptr, ptr + alloc);
     instance.exports.free(ptr);
   }
 });
