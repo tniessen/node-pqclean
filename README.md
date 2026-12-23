@@ -1,5 +1,9 @@
 # PQClean for Node.js, Deno, and more
 
+> **The [PQClean][] project has been retired and its repository is archived.**
+> The algorithm implementations included in this package no longer receive
+> updates or security fixes from PQClean. This package will be discontinued.
+
 This package provides Node.js bindings for [PQClean][], a collection of
 [post-quantum cryptography][] algorithm implementations, including 16
 [key encapsulation mechanisms][] and 19 [digital signature algorithms][].
