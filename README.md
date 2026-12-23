@@ -35,6 +35,18 @@ environment variable `PQCLEAN_BACKEND`.
 
 For example, use `PQCLEAN_BACKEND=wasm npm i pqclean` in a POSIX shell.
 
+Recent versions of npm (12 and later) do not run install scripts of dependencies
+unless they have been approved. If npm reports that the install script of this
+package was blocked, approve it and then rebuild the package:
+
+```sh
+npm install-scripts approve pqclean
+npm rebuild pqclean
+```
+
+If you want to set `PQCLEAN_BACKEND`, make sure that it is set when running
+`npm rebuild`.
+
 Previous versions of this package used the npm config variable `pqclean-backend`
 instead. It is still recognized if `PQCLEAN_BACKEND` is not set, but recent
 versions of npm do not support custom config variables on the command line.
