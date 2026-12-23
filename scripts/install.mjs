@@ -19,7 +19,9 @@ const backends = {
   'wasm': { wantNative: false },
 };
 
-const backendName = process.env.npm_config_pqclean_backend || 'prefer-native';
+const backendName = process.env.PQCLEAN_BACKEND ||
+                    process.env.npm_config_pqclean_backend ||
+                    'prefer-native';
 const backend = backends[backendName];
 if (!backend) {
   console.error(`"backend" must be one of ${Object.keys(backends)}, found ` +

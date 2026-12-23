@@ -26,7 +26,9 @@ jobs:
         if: runner.os == 'Windows' && matrix.node-version == '22.x'
         run: npm install -g npm@11
       - name: Build
-        run: npm install --pqclean-backend=native
+        run: npm install
+        env:
+          PQCLEAN_BACKEND: native
       - name: Test
         run: npm test
   build-wasm:
@@ -79,7 +81,9 @@ jobs:
           name: wasm-gen
           path: wasm/gen
       - name: Install
-        run: npm install --pqclean-backend=wasm
+        run: npm install
+        env:
+          PQCLEAN_BACKEND: wasm
       - name: Test
         run: npm test
   build-web:

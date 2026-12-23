@@ -22,19 +22,22 @@ installed or because the operating system is unsupported, the package will
 continue with the installation, but only the WebAssembly backend will be
 available at runtime.
 
-It is possible to customize the installation procedure through the use of an npm
-config variable `pqclean-backend`.
+It is possible to customize the installation procedure by setting the
+environment variable `PQCLEAN_BACKEND`.
 
-* `pqclean-backend=prefer-native` (default) attempts to build the native addon
+* `PQCLEAN_BACKEND=prefer-native` (default) attempts to build the native addon
   and only uses the WebAssembly backend if building the native addon fails.
-* `pqclean-backend=native` builds and uses the native addon only. If building
+* `PQCLEAN_BACKEND=native` builds and uses the native addon only. If building
   the native addon fails, the package installation fails as well.
-* `pqclean-backend=wasm` does not build the native addon. Only the WebAssembly
+* `PQCLEAN_BACKEND=wasm` does not build the native addon. Only the WebAssembly
   backend will be available at runtime. This option may be useful when loading
   native addons poses a security risk.
 
-You can read more about npm config variables
-[here](https://docs.npmjs.com/cli/v8/using-npm/config).
+For example, use `PQCLEAN_BACKEND=wasm npm i pqclean` in a POSIX shell.
+
+Previous versions of this package used the npm config variable `pqclean-backend`
+instead. It is still recognized if `PQCLEAN_BACKEND` is not set, but recent
+versions of npm do not support custom config variables on the command line.
 
 ### Building for the web (Deno, browsers, etc.)
 
