@@ -118,7 +118,7 @@ jobs:
         os: [ubuntu-latest, macOS-latest, windows-latest]
     env:
       NODE_VERSION: 26.x
-      DENO_VERSION: 2.6.x
+      DENO_VERSION: 2.9.x
     steps:
       - name: Checkout
         uses: actions/checkout@v7
